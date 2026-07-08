@@ -1,0 +1,10 @@
+for sample in IPMC35 IPMC9 IPMC35-2 IPMC8-2; do
+    bam="04_filter/${sample}.filtered.bam"
+    peaks="06_peaks/${sample}_broad_peaks.broadPeak"
+
+    total=$(samtools view -c "$bam")
+    in_peaks=$(bedtools intersect -u -a "$bam" -b "$peaks" | samtools view -c -)
+    frip=$(echo "scale=4; $in_peaks / $total" | bc)
+
+    echo -e "${sample}\tTotal=${total}\tInPeaks=${in_peaks}\tFRiP=${frip}"
+done
